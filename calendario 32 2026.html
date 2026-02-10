@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Escolar 2026 - Nivel Secundario</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #c84b31;
+            --accent: #f9d423;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-6: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 600;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px 40px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            min-width: 200px;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Month Cards */
+        .month-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .month-header {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            padding: 30px;
+            border-radius: 20px 20px 0 0;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-header::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .month-content {
+            background: white;
+            border-radius: 0 0 20px 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .event-card {
+            background: #f8f9fa;
+            border-left: 6px solid;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .event-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .event-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .event-desc {
+            font-size: 1.15rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .event-meta {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .feriado {
+            background: #ffebee;
+            border-left-color: #e53935;
+        }
+
+        .feriado .event-date {
+            color: #c62828;
+        }
+
+        .importante {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .importante .event-date {
+            color: #ef6c00;
+        }
+
+        .pedagogico {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+
+        .pedagogico .event-date {
+            color: #1565c0;
+        }
+
+        .celebracion {
+            background: #f3e5f5;
+            border-left-color: #9c27b0;
+        }
+
+        .celebracion .event-date {
+            color: #6a1b9a;
+        }
+
+        /* Summary Section */
+        .summary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .summary h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pillar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .pillar h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .quote {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 40px;
+            padding: 30px;
+            border-top: 3px solid rgba(255,255,255,0.3);
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-container { display: none; }
+            .hero { page-break-after: avoid; }
+            .month-section { page-break-inside: avoid; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-stats { flex-direction: column; align-items: center; }
+            .stat-box { width: 100%; max-width: 300px; }
+            .month-content { padding: 20px; }
+            .event-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>📚 Ciclo Lectivo 2026</h1>
+            <p class="hero-subtitle">Organización Anual de Actividades Escolares<br>Nivel Secundario | Marzo - Diciembre 2026</p>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number">02/03</span>
+                    <span class="stat-label">Inicio de Clases</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">~295</span>
+                    <span class="stat-label">Días de Proyecto</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">22/12</span>
+                    <span class="stat-label">Finalización</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-buttons">
+            <button class="nav-btn" style="background: var(--gradient-1); color: white;" onclick="document.getElementById('febrero').scrollIntoView({behavior: 'smooth'})">FEB</button>
+            <button class="nav-btn" style="background: var(--gradient-2); color: white;" onclick="document.getElementById('marzo').scrollIntoView({behavior: 'smooth'})">MAR</button>
+            <button class="nav-btn" style="background: var(--gradient-3); color: white;" onclick="document.getElementById('abril').scrollIntoView({behavior: 'smooth'})">ABR</button>
+            <button class="nav-btn" style="background: var(--gradient-4); color: white;" onclick="document.getElementById('mayo').scrollIntoView({behavior: 'smooth'})">MAY</button>
+            <button class="nav-btn" style="background: var(--gradient-5); color: white;" onclick="document.getElementById('junio').scrollIntoView({behavior: 'smooth'})">JUN</button>
+            <button class="nav-btn" style="background: var(--gradient-6); color: #333;" onclick="document.getElementById('julio').scrollIntoView({behavior: 'smooth'})">JUL</button>
+            <button class="nav-btn" style="background: var(--gradient-1); color: white;" onclick="document.getElementById('agosto').scrollIntoView({behavior: 'smooth'})">AGO</button>
+            <button class="nav-btn" style="background: var(--gradient-2); color: white;" onclick="document.getElementById('septiembre').scrollIntoView({behavior: 'smooth'})">SEP</button>
+            <button class="nav-btn" style="background: var(--gradient-3); color: white;" onclick="document.getElementById('oct-nov').scrollIntoView({behavior: 'smooth'})">OCT-NOV</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- FEBRERO -->
+        <section id="febrero" class="month-section">
+            <div class="month-header" style="background: var(--gradient-1);">
+                🗓️ Febrero 2026 - Organización Institucional
+            </div>
+            <div class="month-content">
+                <div class="event-card importante">
+                    <div class="event-date">📅 9 al 13 de Febrero</div>
+                    <div class="event-title">Inscripción a Completa Carrera</div>
+                    <div class="event-desc">Período de inscripción para el ciclo lectivo 2026. Proceso administrativo y académico de matriculación de estudiantes.</div>
+                    <span class="event-meta">📋 Área Administrativa y Académica</span>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 12 y 13 de Febrero</div>
+                    <div class="event-title">Jornadas Institucionales</div>
+                    <div class="event-desc">Jornadas de planificación y preparación del equipo docente y directivo para el nuevo ciclo lectivo. Capacitaciones y organización.</div>
+                    <span class="event-meta">👥 Equipo Docente y Directivo</span>
+                </div>
+
+                <div style="background: #e8f4f8; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Organización Institucional - Estas actividades establecen las bases estructurales y de planificación para todo el año escolar.
+                </div>
+            </div>
+        </section>
+
+        <!-- MARZO -->
+        <section id="marzo" class="month-section">
+            <div class="month-header" style="background: var(--gradient-2);">
+                🌱 Marzo 2026 - Trayectorias Educativas
+            </div>
+            <div class="month-content">
+                <div class="event-card pedagogico">
+                    <div class="event-date">📅 18/02 - 01/04</div>
+                    <div class="event-title">FORTE - Programa de Fortalecimiento Educativo</div>
+                    <div class="event-desc">Programa de fortalecimiento educativo continuo durante el período inicial.</div>
+                </div>
+
+                <div class="event-card pedagogico">
+                    <div class="event-date">📅 18/02 - 04/03</div>
+                    <div class="event-title">Período de Intensificación</div>
+                    <div class="event-desc">Refuerzo pedagógico inicial para acompañar el inicio del ciclo lectivo.</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 25/02 - 06/03</div>
+                    <div class="event-title">Reunión EDTE</div>
+                    <div class="event-desc">Equipo de Definición y Trayectoria Educativa - Planificación estratégica.</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 02/03 - 06/03</div>
+                    <div class="event-title">Comisiones Evaluadoras Completa Carrera</div>
+                    <div class="event-desc">Evaluación de trayectorias.</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #e91e63; background: #fce4ec;">
+                    <div class="event-date">📅 LUNES 02 de Marzo</div>
+                    <div class="event-title">🎒 COMIENZO DEL CICLO LECTIVO 2026 - 1er AÑO</div>
+                    <div class="event-desc" style="font-weight: 600; color: #c2185b;">Tramo de Inicio Acompañado para estudiantes de primer año.</div>
+                </div>
+
+                <div class="event-card pedagogico">
+                    <div class="event-date">📅 04/03 - 06/03</div>
+                    <div class="event-title">Actualización EDTE</div>
+                    <div class="event-desc">Actualización del equipo.</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 VIERNES 06 de Marzo</div>
+                    <div class="event-title">Jornada de Reflexión por el Día de la Mujer</div>
+                    <div class="event-desc">Cartelera CDC 1er Año</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 LUNES 09 de Marzo</div>
+                    <div class="event-title">Comienzo Ciclo Lectivo 2° a 6° Año + UPD 6°</div>
+                    <div class="event-desc">Incorporación de los demás años del nivel secundario.</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 JUEVES 12 de Marzo</div>
+                    <div class="event-title">Día del Escudo Nacional</div>
+                    <div class="event-desc">Cartelera Biblioteca</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 16/03 - 23/03</div>
+                    <div class="event-title">Semana de Reflexión por el Golpe de Estado de 1976</div>
+                    <div class="event-desc">Actividades de memoria histórica y reflexión democrática.</div>
+                </div>
+
+                <div class="event-card pedagogico">
+                    <div class="event-date">📅 19/03 - 01/04</div>
+                    <div class="event-title">Intensificación de la Enseñanza</div>
+                    <div class="event-desc">Período de refuerzo pedagógico.</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 23 de Marzo</div>
+                    <div class="event-title">Acto Interno Día de la Memoria + Día Mundial del Agua</div>
+                    <div class="event-desc">Cartelera Centro de Estudiantes | Cs. Naturales</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 MARTES 24 de Marzo</div>
+                    <div class="event-title">🕊️ DÍA DE LA MEMORIA - FERIADO NO LABORABLE</div>
+                    <div class="event-desc">Cartelera CDC 2° y 3°</div>
+                </div>
+
+                <div style="background: #fce4ec; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Trayectorias Educativas - Mes de inicio, evaluación y reflexión histórica.
+                </div>
+            </div>
+        </section>
+
+        <!-- ABRIL -->
+        <section id="abril" class="month-section">
+            <div class="month-header" style="background: var(--gradient-3);">
+                🌍 Abril 2026 - Educación Ambiental y Ciencia
+            </div>
+            <div class="month-content">
+                <div class="event-card feriado">
+                    <div class="event-date">📅 JUE-VIE 2-3 de Abril</div>
+                    <div class="event-title">🐰 PASCUAS Y DÍA DEL VETERANO Y CAÍDOS POR MALVINAS</div>
+                    <div class="event-desc" style="font-weight: 700;">FERIADO NO LABORABLE</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 06 de Abril</div>
+                    <div class="event-title">Día Mundial de la Actividad Física</div>
+                    <div class="event-desc">Cartelera Educación Física</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 VIERNES 10 de Abril</div>
+                    <div class="event-title">Día de la Ciencia y la Técnica</div>
+                    <div class="event-desc">Cartelera INFIS, INQUIS</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 20/04 - 24/04</div>
+                    <div class="event-title">📖 Semana de Lectura</div>
+                    <div class="event-desc">Todas las materias leerán y expondrán 1 actividad por curso de lo leído.</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #4caf50; background: #e8f5e9;">
+                    <div class="event-date">📅 MIÉRCOLES 22 de Abril</div>
+                    <div class="event-title">🌱 Día Internacional de la Tierra</div>
+                    <div class="event-desc">Jura de Cuidadores del Medio Ambiente 1° Año | Cartelera Biología</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 JUEVES 30 de Abril</div>
+                    <div class="event-title">Día del Trabajador - Actividad Expositiva</div>
+                    <div class="event-desc">Cartelera Trabajo y Ciudadanía 6° | Actividad expositiva a los estudiantes luego del 2do recreo</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 VIERNES 01 de Mayo</div>
+                    <div class="event-title">👷 DÍA DEL TRABAJADOR - FERIADO NO LABORABLE</div>
+                </div>
+
+                <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Educación Ambiental y Ciencia - Promoción de la lectura, conciencia ambiental y valoración del trabajo.
+                </div>
+            </div>
+        </section>
+
+        <!-- MAYO -->
+        <section id="mayo" class="month-section">
+            <div class="month-header" style="background: var(--gradient-4);">
+                🇦🇷 Mayo 2026 - Formación Ciudadana y Valores Democráticos
+            </div>
+            <div class="month-content">
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 04 de Mayo</div>
+                    <div class="event-title">Día de la Constitución Nacional</div>
+                    <div class="event-desc">Cartelera Historia 4° y 5°</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 LUNES 04 de Mayo</div>
+                    <div class="event-title">Día Internacional contra el Acoso Escolar</div>
+                    <div class="event-desc">Cartelera EOE con actividad en las aulas</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 04-08 de Mayo</div>
+                    <div class="event-title">🔢 Semana de las Matemáticas</div>
+                    <div class="event-desc">Juegos matemáticos durante los recreos</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 VIERNES 08 de Mayo</div>
+                    <div class="event-title">Día Mundial de la Cruz Roja - Capacitación RCP</div>
+                    <div class="event-desc">Enseñanza de RCP y maniobras para obstrucción por atragantamiento en las aulas</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 11 de Mayo</div>
+                    <div class="event-title">Día del Himno Nacional</div>
+                    <div class="event-desc">Cartelera Educación Artística (Música)</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 18 de Mayo</div>
+                    <div class="event-title">Día de la Escarapela + Día contra la Discriminación Sexual</div>
+                    <div class="event-desc">Preparación de escarapelas para entregar en el acto de 25 de Mayo | Cartelera Educación Artística (Plástica) | Cartelera SADO, actividad con EOE</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #ff5722; background: #fff3e0;">
+                    <div class="event-date">📅 VIERNES 22 de Mayo</div>
+                    <div class="event-title">🎉 PEÑA POR EL 25 DE MAYO</div>
+                    <div class="event-desc" style="font-weight: 600;">
+                        📚 Cartelera: Biblioteca | 💻 Propaganda: NTICX | 🎭 Números: Preceptoras | 🍕 Venta: Cooperadora
+                    </div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 MIÉRCOLES 27 de Mayo</div>
+                    <div class="event-title">Día de la Prevención de la Violencia en el Noviazgo</div>
+                    <div class="event-desc">Actividad en todos los cursos a cargo de los docentes del día, 5° y 6° | Cartelera EOE</div>
+                </div>
+
+                <div class="event-card pedagogico">
+                    <div class="event-date">📅 VIERNES 29 de Mayo</div>
+                    <div class="event-title">📖 Leer en Comunidad</div>
+                    <div class="event-desc">Todos los cursos con los docentes de ese día</div>
+                </div>
+
+                <div style="background: #fff3e0; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Formación Ciudadana y Valores Democráticos - Mes patrio con énfasis en identidad nacional, derechos y convivencia.
+                </div>
+            </div>
+        </section>
+
+        <!-- JUNIO -->
+        <section id="junio" class="month-section">
+            <div class="month-header" style="background: var(--gradient-5);">
+                📖 Junio 2026 - Convivencia Escolar y Promoción de la Lectura
+            </div>
+            <div class="month-content">
+                <div class="event-card importante">
+                    <div class="event-date">📅 01-05 de Junio</div>
+                    <div class="event-title">💻 Convivencia Digital</div>
+                    <div class="event-desc">A cargo de los docentes de CDC, Política y Ciudadanía y Trabajo y Ciudadanía. Cartelera a cargo de los mismos docentes.</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #e91e63; background: #fce4ec;">
+                    <div class="event-date">📅 MIÉRCOLES 03 de Junio</div>
+                    <div class="event-title">✊ Ni Una Menos</div>
+                    <div class="event-desc" style="font-weight: 600;">Acción colectiva contra los femicidios | Cartelera: Geografía</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 08-12 de Junio</div>
+                    <div class="event-title">✍️ Producción Escrita - Concurso de Cuentos</div>
+                    <div class="event-desc">A cargo de Práctica del Lenguaje y Literatura</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 MIÉRCOLES 10 de Junio</div>
+                    <div class="event-title">Día de la Seguridad Vial</div>
+                    <div class="event-desc">Cartelera Inglés</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 15 de Junio</div>
+                    <div class="event-title">📚 Día del Libro</div>
+                    <div class="event-desc">Actividad de Biblioteca, intercambio de libros</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #1976d2; background: #e3f2fd;">
+                    <div class="event-date">📅 VIERNES 19 de Junio</div>
+                    <div class="event-title">🎖️ ACTO CONMEMORATIVO PASO A LA INMORTALIDAD</div>
+                    <div class="event-desc" style="font-weight: 600;">Gral. Martín de Güemes y Gral. Manuel Belgrano | Cartelera: Cs. Sociales e Historia</div>
+                </div>
+
+                <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Convivencia Escolar y Promoción de la Lectura - Foco en convivencia digital, producción escrita y homenajes patrios.
+                </div>
+            </div>
+        </section>
+
+        <!-- JULIO -->
+        <section id="julio" class="month-section">
+            <div class="month-header" style="background: var(--gradient-6); color: #333;">
+                ❄️ Julio 2026 - Identidad Nacional
+            </div>
+            <div class="month-content">
+                <div class="event-card celebracion" style="border-left-color: #1976d2; background: #e3f2fd;">
+                    <div class="event-date">📅 MIÉRCOLES 08 de Julio</div>
+                    <div class="event-title">🎆 ACTO PROTOCOLAR ABIERTO A LA COMUNIDAD</div>
+                    <div class="event-desc" style="font-weight: 600;">Día de la Independencia | Cartelera: Italiano y Portugués</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 JUEVES 09 de Julio</div>
+                    <div class="event-title">🇦🇷 FERIADO NACIONAL - DÍA DE LA INDEPENDENCIA</div>
+                </div>
+
+                <div class="event-card feriado" style="border-left-color: #00bcd4; background: #e0f7fa;">
+                    <div class="event-date">📅 20/07 - 31/07</div>
+                    <div class="event-title">❄️ RECESO ESCOLAR DE INVIERNO</div>
+                    <div class="event-desc" style="font-weight: 600; font-size: 1.2rem;">2 semanas de descanso pedagógico</div>
+                </div>
+
+                <div style="background: #e0f7fa; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem; border-left: 4px solid #00bcd4;">
+                    <strong>📌 Nota importante:</strong> El mes de julio combina la celebración de la Independencia Nacional con el receso invernal, marcando un punto de inflexión en el ciclo lectivo.
+                </div>
+
+                <div style="background: #fff8e1; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Identidad Nacional - Celebración de la independencia y receso pedagógico.
+                </div>
+            </div>
+        </section>
+
+        <!-- AGOSTO -->
+        <section id="agosto" class="month-section">
+            <div class="month-header" style="background: var(--gradient-1);">
+                🎨 Agosto 2026 - Cultura y Artes
+            </div>
+            <div class="month-content">
+                <div class="event-card pedagogico">
+                    <div class="event-date">📅 MARTES 04 de Agosto</div>
+                    <div class="event-title">📖 Leer en Comunidad</div>
+                    <div class="event-desc">A cargo de todos los docentes del día</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 10-14 de Agosto</div>
+                    <div class="event-title">Trabajo con los Valores Sanmartinianos</div>
+                    <div class="event-desc">Cs. Sociales, Historia, CDC y Literatura</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #1976d2; background: #e3f2fd;">
+                    <div class="event-date">📅 VIERNES 14 de Agosto</div>
+                    <div class="event-title">🎖️ ACTO INTERNO + FERIA DE CIENCIAS</div>
+                    <div class="event-desc" style="font-weight: 600;">Paso a la Inmortalidad del Gral. José de San Martín</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 LUNES 17 de Agosto</div>
+                    <div class="event-title">🎖️ FERIADO NACIONAL - PASO A LA INMORTALIDAD DEL GRAL. JOSÉ DE SAN MARTÍN</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 18-21 de Agosto</div>
+                    <div class="event-title">🎵 Semana del Folklore</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 24-28 de Agosto</div>
+                    <div class="event-title">Semana de la ESI</div>
+                    <div class="event-desc">Talleres a cargo del EOE | Cartelera: Producción de los talleres</div>
+                </div>
+
+                <div style="background: #f3e5f5; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Cultura y Artes - Homenaje a San Martín, folklore, ciencias y educación sexual integral.
+                </div>
+            </div>
+        </section>
+
+        <!-- SEPTIEMBRE -->
+        <section id="septiembre" class="month-section">
+            <div class="month-header" style="background: var(--gradient-2);">
+                🗳️ Septiembre 2026 - Participación Estudiantil
+            </div>
+            <div class="month-content">
+                <div class="event-card feriado">
+                    <div class="event-date">📅 VIERNES 11 de Septiembre</div>
+                    <div class="event-title">👨‍🏫 DÍA DEL MAESTRO - GENERALMENTE FERIADO</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 LUNES 14 de Septiembre</div>
+                    <div class="event-title">Día del Bibliotecario</div>
+                </div>
+
+                <div class="event-card importante" style="border-left-color: #ff9800; background: #fff3e0;">
+                    <div class="event-date">📅 14-18 de Septiembre</div>
+                    <div class="event-title">🗳️ SEMANA DE LA PARTICIPACIÓN ESTUDIANTIL</div>
+                </div>
+
+                <div class="event-card importante" style="border-left-color: #4caf50; background: #e8f5e9;">
+                    <div class="event-date">📅 MIÉRCOLES 16 de Septiembre</div>
+                    <div class="event-title">🗳️ ELECCIONES DEL CENTRO DE ESTUDIANTES</div>
+                    <div class="event-desc" style="font-weight: 600;">Día de los Derechos del Estudiante Secundario</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #9c27b0; background: #f3e5f5;">
+                    <div class="event-date">📅 VIERNES 18 de Septiembre</div>
+                    <div class="event-title">🎉 ACTO DEL DÍA DEL MAESTRO, PROFESOR Y PRECEPTOR</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 SÁBADO 19 de Septiembre</div>
+                    <div class="event-title">Día del Preceptor</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 LUNES 21 de Septiembre</div>
+                    <div class="event-title">🎓 DÍA DEL ESTUDIANTE - FERIADO EN EES</div>
+                </div>
+
+                <div class="event-card importante">
+                    <div class="event-date">📅 22/09 - 02/10</div>
+                    <div class="event-title">🎨 Semana de las Artes - Exposición de Artes y Clases Abiertas</div>
+                    <div class="event-desc">Día de la No Violencia (tema de la exposición)</div>
+                </div>
+
+                <div style="background: #fce4ec; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Participación Estudiantil - Mes de elecciones, reconocimiento a docentes y expresión artística.
+                </div>
+            </div>
+        </section>
+
+        <!-- OCTUBRE Y NOVIEMBRE -->
+        <section id="oct-nov" class="month-section">
+            <div class="month-header" style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);">
+                🌎 Octubre y Noviembre 2026 - Interculturalidad y Soberanía
+            </div>
+            <div class="month-content">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; color: #ff6b6b; margin-bottom: 20px;">🍂 Octubre</h3>
+
+                <div class="event-card celebracion" style="border-left-color: #ff6b6b; background: #ffebee;">
+                    <div class="event-date">📅 VIERNES 09 de Octubre</div>
+                    <div class="event-title">🌍 Feria Intercultural</div>
+                    <div class="event-desc" style="font-weight: 600;">Día del Respeto a la Diversidad Cultural</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 LUNES 12 de Octubre</div>
+                    <div class="event-title">🌎 DÍA DEL RESPETO A LA DIVERSIDAD CULTURAL - FERIADO NACIONAL</div>
+                </div>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 MIÉRCOLES 30 de Octubre</div>
+                    <div class="event-title">Día de la Recuperación de la Democracia</div>
+                    <div class="event-desc">Cartelera Fisicoquímica</div>
+                </div>
+
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem; color: #feca57; margin: 30px 0 20px 0;">🍁 Noviembre</h3>
+
+                <div class="event-card celebracion">
+                    <div class="event-date">📅 MARTES 10 de Noviembre</div>
+                    <div class="event-title">🐎 Día de la Tradición</div>
+                </div>
+
+                <div class="event-card feriado">
+                    <div class="event-date">📅 VIERNES 20 de Noviembre</div>
+                    <div class="event-title">⚓ FERIADO DEL DÍA DE LA SOBERANÍA NACIONAL</div>
+                </div>
+
+                <div class="event-card celebracion" style="border-left-color: #1976d2; background: #e3f2fd;">
+                    <div class="event-date">📅 LUNES 23 de Noviembre</div>
+                    <div class="event-title">⚓ ACTO INTERNO Y CARTELERA EII</div>
+                    <div class="event-desc" style="font-weight: 600;">Día de la Soberanía Nacional</div>
+                </div>
+
+                <div style="background: #fff8e1; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 1.1rem;">
+                    <strong>🎯 Eje Pedagógico:</strong> Interculturalidad y Soberanía - Valoración de la diversidad cultural y la soberanía nacional.
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUMEN FINAL -->
+        <section class="summary">
+            <h2>📊 SÍNTESIS PEDAGÓGICA 2026</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 40px; opacity: 0.9;">
+                Valor Institucional del Proyecto Anual
+            </p>
+
+            <div class="pillars">
+                <div class="pillar">
+                    <div class="pillar-icon">🇦🇷</div>
+                    <h3>Identidad Nacional</h3>
+                    <p>y valores patrios</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🗳️</div>
+                    <h3>Democracia</h3>
+                    <p>Participación y derechos</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🤝</div>
+                    <h3>Convivencia</h3>
+                    <p>Respeto e inclusión</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">⭐</div>
+                    <h3>Excelencia</h3>
+                    <p>Formación académica</p>
+                </div>
+            </div>
+
+            <div class="quote">
+                "Educar es formar ciudadanos comprometidos con su historia, su presente y su futuro"
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: #2c3e50; color: white; text-align: center; padding: 40px 20px; font-size: 1.1rem;">
+        <p style="font-family: 'Montserrat', sans-serif; font-weight: 600; margin-bottom: 10px;">
+            🏫 Ciclo Lectivo 2026 - Nivel Secundario
+        </p>
+        <p style="opacity: 0.8;">
+            Organización Anual de Actividades Escolares | Marzo - Diciembre 2026
+        </p>
+    </footer>
+</body>
+</html>
